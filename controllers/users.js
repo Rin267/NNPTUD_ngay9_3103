@@ -48,5 +48,10 @@ module.exports = {
         } catch (error) {
             return false;
         }
+    },
+    UpdatePassword: async function (user, newPassword) {
+        user.password = newPassword;
+        await user.save();
+        return user;
     }
 }
