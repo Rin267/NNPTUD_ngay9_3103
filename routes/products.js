@@ -2,6 +2,7 @@ const express = require('express')
 let router = express.Router()
 let slugify = require('slugify')
 let productSchema = require('../schemas/products')
+let inventorySchema = require('../schemas/inventories')
 
 router.get('/', async (req, res) => {
     let queries = req.query;
@@ -50,7 +51,15 @@ router.post('/', async (req, res) => {
         price: req.body.price
     })
     await newProducts.save()
-    res.send(newProducts)
+    // Tự động tạo inventory tương ứng khi tạo product
+    let newInventory = new inventorySchema({
+        product: newProducts._id,
+        stock: 0,
+        reserved: 0,
+        soldCount: 0
+    })
+    await newInventory.save()
+    res.send({ product: newProducts, inventory: newInventory })
 })
 router.put('/:id', async (req, res) => {
     try {
