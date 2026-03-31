@@ -27,6 +27,7 @@ app.use('/api/v1/products', require('./routes/products'));
 app.use('/api/v1/roles', require('./routes/roles'));
 app.use('/api/v1/auth', require('./routes/auth'));
 app.use('/api/v1/inventories', require('./routes/inventories'));
+app.use('/api/v1/messages', require('./routes/messages'));
 
 mongoose.connect('mongodb://localhost:27017/NNPTUD-S3');
 mongoose.connection.on('connected', function () {
